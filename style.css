@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bangers&family=Nosifer&family=Rock+Salt&family=Black+Ops+One&display=swap');
+
+/* Polaroid sizing variables: change these to adjust all polaroids */
+:root {
+    --polaroid-width: 300px;
+    --polaroid-aspect: 4/3; /* width / height (e.g. 4/3, 3/2, 16/9) */
+}
+
+h1{
+    font-size: 36px;
+}
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif, Helvetica, sans-serif;
+    background-color: rgb(220, 220, 220);
+    margin: 20px;
+}
+.center {
+    width: 100%;
+    text-align: center;
+}
+button {
+    background-color: rgb(52, 95, 52);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+p{
+    margin-left: 20px;
+    margin-right: 20px;
+    font-size: 1.125rem; /* ~18px */
+    line-height: 1.6;
+}
+.logo {
+    
+    width: 300px;
+}   
+.graffiti {
+    font-family: 'Permanent Marker', 'Bangers', cursive;
+    /* Responsive size: min 48px, scales with viewport, max 140px */
+    font-size: clamp(48px, 8vw, 140px);
+    line-height: 1;
+    color: #ff3b3b;
+    display: inline-block;
+    letter-spacing: -1px;
+    text-shadow: 3px 3px 0 #111, 6px 6px 12px rgba(0,0,0,0.45);
+    -webkit-text-stroke: 1px rgba(0,0,0,0.6);
+    transform: rotate(-2deg);
+    margin: 0.2em 0;
+}
+
+/* Optional: gradient fill instead of plain color. Use: <h1 class="graffiti gradient"> */
+.graffiti.gradient {
+    background: linear-gradient(90deg, #ff416c 0%, #ffd200 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,0,0,0.45);
+}
+
+/* Variant classes for previewing alternate graffiti fonts */
+.graffiti-permanent {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 64px;
+    text-shadow: 3px 3px 0 #111, 6px 6px 12px rgba(0,0,0,0.45);
+    -webkit-text-stroke: 1px rgba(0,0,0,0.6);
+}
+.graffiti-bangers {
+    font-family: 'Bangers', cursive;
+    font-size: 72px;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 0 #111, 6px 6px 12px rgba(0,0,0,0.45);
+}
+.graffiti-nosifer {
+    font-family: 'Nosifer', cursive;
+    font-size: 64px;
+    color: #18a0ff;
+    text-shadow: 4px 4px 0 rgba(0,0,0,0.8), 8px 8px 20px rgba(0,0,0,0.45);
+}
+.graffiti-rocksalt {
+    font-family: 'Rock Salt', cursive;
+    font-size: 60px;
+    letter-spacing: -0.5px;
+    text-shadow: 3px 3px 0 #222;
+}
+.graffiti-blackops {
+    font-family: 'Black Ops One', cursive;
+    font-size: 72px;
+    letter-spacing: -2px;
+    text-shadow: 3px 3px 0 #111, 6px 6px 18px rgba(0,0,0,0.5);
+}
+
+/* Helpful: use one of these in HTML to preview quickly:
+   <h1 class="graffiti-permanent">Beats & Bars</h1>
+   <h1 class="graffiti-bangers">Beats & Bars</h1>
+   <h1 class="graffiti-nosifer">Beats & Bars</h1>
+   <h1 class="graffiti-rocksalt">Beats & Bars</h1>
+   <h1 class="graffiti-blackops">Beats & Bars</h1>
+*/
+.styled-image {
+    width: 400px;
+    box-shadow: 5px 5px 5px grey;
+    margin-right: 200px;
+}
+/* Creative polaroid collage */
+.collage {
+    max-width: 1100px;
+    margin: 20px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    padding: 12px;
+}
+.polaroid {
+    margin: auto;
+    width: var(--polaroid-width);
+    background: #fff;
+    padding: 10px;
+    box-shadow: 6px 8px 18px rgba(0,0,0,0.25);
+    transition: transform .25s ease, box-shadow .25s ease;
+    cursor: pointer;
+}
+.polaroid img {
+    width: 100%;
+    aspect-ratio: var(--polaroid-aspect);
+    height: auto; /* lets aspect-ratio determine height */
+    object-fit: cover;
+    display: block;
+}
+.polaroid figcaption {
+    font-size: 0.85rem;
+    text-align: center;
+    padding-top: 8px;
+}
+.polaroid:nth-child(odd){ transform: rotate(-6deg); margin-top: 18px; }
+.polaroid:nth-child(even){ transform: rotate(6deg); margin-top: 0; }
+.polaroid:nth-child(3n){ transform: rotate(-10deg); margin-top: 36px; }
+.polaroid:hover{ transform: rotate(0deg) scale(1.06); z-index: 5; box-shadow: 12px 14px 30px rgba(0,0,0,0.35); }
+
+/* Make polaroids smaller on narrow screens */
+@media (max-width: 600px) {
+    :root {
+        --polaroid-width: 180px;
+        --polaroid-aspect: 4/3;
+    }
+}
+
+ul { list-style-type: square;}
+table{
+    margin-left: 20px;
+    margin-right: 20px;
+	border-collapse: collapse;
+    border: 1px solid black;
+}
+h3 {
+    margin-top: 30px;
+}
+     /*This will create borders around each cell */
+
+th, td {
+	border: 3px solid black;
+}
+thead {
+    background-color:aqua;
+}
+tr:nth-child(even){background-color:rgb(170, 158, 168)}
+a:link  {color:
+    rgb(4, 112, 4)}
+a:visited {color:rgb(73, 3, 58)}
+a:hover {font-weight: bold;}
+a:active {color: red;}
+.bordered {
+    border: 2px solid black;
+    padding: 5px;
+}
+.collaborators {
+    width: 400px;
+    margin:auto;
+}
